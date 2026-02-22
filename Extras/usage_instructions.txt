@@ -1,0 +1,62 @@
+
+Library Management System SQL Script - Kullanım Talimatı
+
+Bu dosya, bir kütüphane yönetim sistemini tamamen kurmak için gereken tüm SQL komutlarını içerir.
+
+-----------------------------------
+📌 NASIL KULLANILIR?
+-----------------------------------
+
+1. MySQL Workbench (veya başka bir SQL aracı) açın.
+
+2. File -> Open SQL Script seçeneğiyle bu dosyayı açın:
+
+    library_management_full_project.sql
+
+3. Açtıktan sonra üst kısımdaki "Execute" (Yıldırım simgesi) tuşuna basarak çalıştırın.
+
+    Bu işlem aşağıdakileri yapacaktır:
+    - Tabloları oluşturur
+    - (Kullanıcı tarafından eklenmesi gereken kitap, öğrenci ve borrowing insert işlemleri hariç) trigger ve prosedürleri oluşturur
+
+4. INSERT bölümlerine (dosyada belirtilmiştir) aşağıdaki hazır dosyalardan kopyalayarak kitap, öğrenci ve borrowing verilerini ekleyin:
+
+    - insert_books_100_fixed.sql
+    - insert_students_50.sql
+    - insert_librarians_3.sql
+    - insert_borrowing_75_fixed.sql
+
+Bu dosyaların içeriklerini direkt olarak buradaki INSERT bölümüne yapıştırabilir veya ayrı ayrı çalıştırabilirsiniz.
+
+5. UNIQUE ISBN kuralı otomatik olarak tanımlanacaktır. Tekrarlanan ISBN verisi önceden temizlendiği için sorun çıkmayacaktır.
+
+6. Tüm Trigger ve Stored Procedure'ler otomatik olarak devreye girecektir.
+
+-----------------------------------
+📌 ÖNEMLİ NOTLAR
+-----------------------------------
+
+- Kitap ödünç alma sırasında kitap kalmamışsa ödünç verme işlemi engellenir.
+- Aynı anda bir öğrenci en fazla 2 kitap ödünç alabilir.
+- Ödünç alma ve iade işlemleri Borrowing_Log tablosunda otomatik olarak kayıt altına alınır.
+- ListOverdueBooks prosedürü ile geciken kitaplar kolayca listelenebilir.
+
+Prosedürü çalıştırmak için:
+
+CALL ListOverdueBooks();
+
+komutunu yazmanız yeterlidir.
+
+-----------------------------------
+
+Herhangi bir hata alırsanız, SQL_SAFE_UPDATES modunu devre dışı bırakmanız gerekebilir:
+
+SET SQL_SAFE_UPDATES = 0;
+
+ve işlem bitince tekrar açabilirsiniz:
+
+SET SQL_SAFE_UPDATES = 1;
+
+-----------------------------------
+
+Proje tamamen hazırdır ve kolayca devreye alınabilir. İyi çalışmalar!

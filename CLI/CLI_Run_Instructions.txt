@@ -1,0 +1,55 @@
+Library Management System - CLI Run Instructions
+===============================================
+
+📁 Folder Structure (Inside Library_Management_System_Project)
+
+    CLI/
+    ├── cli.py              # Main terminal menu script
+    ├── db_utils.py         # MySQL operations (search, borrow, return, overdue)
+    ├── review_utils.py     # MongoDB review system
+    └── requirements.txt    # Python package dependencies
+
+--------------------------------------------------
+✅ HOW TO RUN THE CLI (Step-by-Step)
+--------------------------------------------------
+
+1️⃣ Open Terminal
+
+2️⃣ Go to the CLI folder:
+
+    cd [path_to]/Library_Management_System_Project/CLI
+
+    Example (if it's on Desktop):
+
+    cd ~/Desktop/Library_Management_System_Project/CLI
+
+3️⃣ Install required libraries:
+
+    pip install -r requirements.txt
+
+4️⃣ Run the CLI script:
+
+    python3 cli.py
+
+--------------------------------------------------
+📋 What You'll See:
+
+- Welcome message
+- Prompt for your name or student ID
+- Menu options:
+
+    1. 📚 Search for a book
+    2. 👜 Borrow a book
+    3. 🔁 Return a book
+    4. ⏰ List overdue books
+    5. 💬 Leave a review
+    0. ❌ Exit
+
+--------------------------------------------------
+⚠️ Note:
+
+- Make sure MySQL server is running and the LibraryDB exists.
+- MongoDB must be installed and `mongod` must be running in the background.
+- You can return to the menu after every action by pressing Enter.
+
+🎉 You're ready to manage the library system via terminal like a pro!
